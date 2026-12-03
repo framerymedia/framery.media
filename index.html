@@ -205,8 +205,35 @@ details p{padding:0 24px 22px;font-size:15.5px}
 .final .head h2{color:#fff}.final .head p{color:#b8c6d6}
 .final .eyebrow{color:#b8c6d6}
 .final .acc{color:#7FB8EA}
-.cal-card{position:relative;max-width:1000px;margin:0 auto;background:#fff;border-radius:24px;padding:8px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-.cal-inline{width:100%;min-height:640px;border-radius:18px;overflow:auto}
+.final .wrap{position:relative}
+.final .cta-wrap{margin-top:8px}
+.final .cta-note{color:#b8c6d6}
+
+/* pricing + booking */
+.pricing{background:var(--ink);color:#fff;padding:96px 0;position:relative;overflow:hidden}
+.pricing::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(44,120,184,.32),transparent 65%);top:-450px;left:50%;transform:translateX(-50%)}
+.pricing .wrap{position:relative}
+.pricing .head h2{color:#fff}.pricing .head p{color:#b8c6d6}
+.pricing .eyebrow{color:#b8c6d6}
+.pricing .acc{color:#7FB8EA}
+.price-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:stretch}
+.plan{background:#fff;color:var(--ink);border-radius:24px;padding:32px 30px;display:flex;flex-direction:column;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.plan .tag{align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);background:var(--blue-50);border-radius:999px;padding:5px 12px}
+.plan .amt{display:flex;align-items:baseline;gap:8px;margin:18px 0 4px}
+.plan .amt b{font-size:clamp(46px,5.4vw,60px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.plan .amt span{font-size:17px;font-weight:600;color:var(--muted)}
+.plan .sub{font-size:14px}
+.plan ul{list-style:none;display:grid;gap:11px;margin:24px 0 28px;padding-top:22px;border-top:1px solid var(--line)}
+.plan li{display:flex;gap:10px;font-size:15.5px;color:#26313f;line-height:1.45}
+.plan li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--blue-50);color:var(--blue);font-weight:800;font-size:12.5px;display:grid;place-items:center;margin-top:1px}
+.plan .cta{margin-top:auto;width:100%}
+.plan .cta-note{text-align:center}
+.cal-card{position:relative;background:#fff;border-radius:24px;padding:8px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.cal-card .cal-h{padding:16px 18px 6px;font-weight:700;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.cal-card .cal-h i{width:8px;height:8px;border-radius:50%;background:#22C55E;flex:none}
+.cal-inline{width:100%;min-height:600px;flex:1;border-radius:18px;overflow:auto}
+.price-pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 16px;margin-bottom:22px;box-shadow:0 8px 20px -14px rgba(14,27,44,.35)}
+.price-pill b{color:#fff;background:var(--blue);border-radius:999px;padding:3px 10px;font-size:13.5px}
 .cal-fallback{text-align:center;padding:80px 24px;color:var(--muted)}
 .cal-fallback h3{color:var(--ink);margin-bottom:10px}
 .cal-fallback .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
@@ -242,6 +269,8 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
   .nav-links{display:none}
   .sec{padding:76px 0}
   .f1{left:12px}.f2{right:12px}.f3{left:24px}
+  .price-grid{grid-template-columns:1fr;max-width:640px;margin:0 auto}
+  .pricing,.final{padding:76px 0}
 }
 @media(max-width:760px){
   .phone.side{display:none}
@@ -269,13 +298,13 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
 </head>
 <body>
 
-<div class="bar"><span class="dot"></span>Free 15-minute discovery call · <b>no obligation</b></div>
+<div class="bar"><span class="dot"></span>Everything done for you for <b>₹9,999/month</b> · Free 15-minute call first</div>
 
 <nav>
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="Framery Media home"><img src="assets/logo-mark.png" alt="" width="34" height="34">Framery <span>Media</span></a>
     <div class="nav-links">
-      <a href="#how">How it works</a><a href="#results">Results</a><a href="#work">Our work</a><a href="#services">Services</a><a href="#faq">FAQ</a>
+      <a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#work">Our work</a><a href="#services">Services</a><a href="#faq">FAQ</a>
     </div>
     <a class="cta sm" href="#book">Book a free call</a>
   </div>
@@ -284,12 +313,13 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
 <!-- ===== HERO ===== -->
 <header class="hero" id="top">
   <div class="wrap">
+    <a class="price-pill" href="#pricing">Posts, reels &amp; Meta ads, all-in <b>₹9,999/month</b></a><br>
     <span class="eyebrow">Done-for-you Instagram marketing for small businesses</span>
     <h1>Turn your Instagram into a <span class="acc">customer machine.</span></h1>
     <p class="lede">Posts, reels and Meta ads, planned, made and managed for you. You run your business. We bring you the customers.</p>
     <div class="proofline"><span><b>20+</b> businesses grown</span><span class="sep"></span><span><b>4,400+</b> enquiries &amp; leads</span><span class="sep"></span><span><b>1,800+</b> online orders</span></div>
     <a class="cta" href="#book">Book a free call <span class="arr">→</span></a>
-    <p class="cta-note">Free 15-min call · No obligation · Walk away with a growth plan</p>
+    <p class="cta-note">₹9,999/month · Month to month · Start with a free 15-min call</p>
 
     <div class="stage rv">
       <div class="phone side"><div class="screen"><video src="assets/work/reels/reel1.mp4" poster="assets/work/reels/reel1.jpg" autoplay muted loop playsinline preload="metadata"></video></div></div>
@@ -304,6 +334,45 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
 
 <!-- ===== TICKER ===== -->
 <div class="ticker" aria-label="Industries we've grown"><div class="track" id="ticker"></div></div>
+
+<!-- ===== PRICING + BOOKING (Cal.com inline embed) ===== -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">One simple plan</span>
+      <h2>Your whole Instagram, done for you. <span class="acc">₹9,999 a month.</span></h2>
+      <p>No packages to compare, no hidden extras. Book a free 15-minute call and we'll show you the plan for your business.</p>
+    </div>
+    <div class="price-grid" id="book">
+      <div class="plan rv">
+        <span class="tag">Growth plan</span>
+        <div class="amt"><b>₹9,999</b><span>/ month</span></div>
+        <p class="sub">Ad spend is paid straight to Meta from your own card.</p>
+        <ul>
+          <li>Feed posts &amp; carousels, designed for your brand</li>
+          <li>Reels, scripted and edited for you</li>
+          <li>Stories, captions &amp; hashtags</li>
+          <li>Monthly content calendar, published for you</li>
+          <li>Meta ad campaign with fresh creatives</li>
+          <li>Ads checked every day</li>
+          <li>Month to month, cancel any time</li>
+        </ul>
+        <a class="cta" href="#book">Book a free call <span class="arr">→</span></a>
+        <p class="cta-note">Or pick a time on the calendar</p>
+      </div>
+      <div class="cal-card rv">
+        <div class="cal-h"><i></i>Pick a time for your free 15-minute call</div>
+        <div id="cal-inline" class="cal-inline">
+          <div class="cal-fallback" id="calFallback">
+            <h3>Book your free call</h3>
+            <p>Open our booking page to pick a time.</p>
+            <div class="row" id="contactBtns"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ===== HOW IT WORKS ===== -->
 <section class="sec" id="how">
@@ -440,7 +509,7 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
     <div class="head rv"><span class="eyebrow">FAQ</span><h2>Questions, <span class="acc">answered.</span></h2></div>
     <div class="faq">
       <details open><summary>What happens on the free call?</summary><p>In 15 minutes we look at your Instagram, your goals and your competitors, then tell you what we'd do for you. No pressure, and you keep the ideas either way.</p></details>
-      <details><summary>How much does it cost?</summary><p>Plans are monthly. We'll recommend the right one on your call, based on what you need and your budget.</p></details>
+      <details><summary>How much does it cost?</summary><p>₹9,999 a month for everything: posts, reels, stories, captions, your content calendar and your Meta ad campaign, managed every day. Your ad spend goes straight to Meta on top of that, at whatever budget suits you.</p></details>
       <details><summary>Do I pay for ads separately?</summary><p>Yes. Ad spend is paid straight to Meta from your own card, so you always see exactly what's spent. Our fee covers the planning, creatives and daily management.</p></details>
       <details><summary>Do I need to be on camera or do shoots?</summary><p>No. We can work with your existing photos and videos, make motion-graphic and AI video, and tell you exactly what to film if you want more.</p></details>
       <details><summary>How soon will I see results?</summary><p>Your first posts usually go live within a week of onboarding. Ads can start bringing enquiries in the first few weeks; organic growth builds month on month.</p></details>
@@ -449,23 +518,15 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
   </div>
 </section>
 
-<!-- ===== BOOK (Cal.com) ===== -->
-<section class="final" id="book">
+<!-- ===== FINAL CTA ===== -->
+<section class="final" id="start">
   <div class="wrap">
     <div class="head rv">
-      <span class="eyebrow">Book a free call</span>
+      <span class="eyebrow">Ready when you are</span>
       <h2>Let's grow your business <span class="acc">on Instagram.</span></h2>
-      <p>Pick a time below. 15 minutes, free, and you'll know exactly what to do next.</p>
+      <p>₹9,999 a month, month to month. Start with a free 15-minute call and you'll know exactly what to do next.</p>
     </div>
-    <div class="cal-card">
-      <div id="cal-inline" class="cal-inline">
-        <div class="cal-fallback" id="calFallback">
-          <h3>Book your free call</h3>
-          <p>Open our booking page to pick a time.</p>
-          <div class="row" id="contactBtns"></div>
-        </div>
-      </div>
-    </div>
+    <div class="cta-wrap rv"><a class="cta white" href="#book">Book a free call <span class="arr">→</span></a></div>
   </div>
 </section>
 
