@@ -10,7 +10,7 @@ Open `index.html` and scroll to the `<script>` near the bottom. Everything you'l
 - `INDUSTRIES`: the scrolling industry ticker under the hero (no client names)
 - `RESULTS`: result cards; screenshots in `assets/results/` are cropped to the numbers only
 - `WORK`: ads, posts and reels for the "Our work" tabs (`assets/work/{ads,posts,reels}/`), as `[file name, width, height, label]`
-- `CHATS`: client chat replies, word for word, names hidden
+- `SHOTS`: client chat screenshots in `assets/testimonials/`, shown raw; blur every client name and any agency name before adding
 
 Put a file in the matching `assets/` folder, then add it to the array. Keep images under ~300 KB and videos under ~10 MB.
 
