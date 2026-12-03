@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Framery Media</title>
+  <style>
+    :root { --bg: #0b0b0b; --fg: #f5f5f5; --muted: #8a8a8a; }
+    * { margin: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      padding: 16px;
+      text-align: center;
+    }
+    h1 { font-size: clamp(2.5rem, 8vw, 5rem); letter-spacing: -0.03em; }
+    p { margin-top: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hello, world.</h1>
+    <p>framery.media</p>
+  </main>
+</body>
+</html>
