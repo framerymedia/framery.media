@@ -540,8 +540,19 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
 var CONFIG = {
   calLink:   "framery/discovery-call",
   instagram: "",   // TODO e.g. "https://instagram.com/framerymedia"
-  whatsapp:  ""    // TODO e.g. "https://wa.me/91XXXXXXXXXX"
+  whatsapp:  "",   // TODO e.g. "https://wa.me/91XXXXXXXXXX"
+  metaPixelId: ""  // Meta pixel ID from Events Manager (digits only). Empty = no pixel.
 };
+
+/* Meta pixel: PageView on load, OpenBooking when a "Book a free call" button is
+   tapped, Schedule when a Cal.com booking completes (see the Cal block below). */
+if(CONFIG.metaPixelId){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',CONFIG.metaPixelId);
+  fbq('track','PageView');
+}
+function px(){ if(window.fbq) window.fbq.apply(window,arguments); }
+document.addEventListener('click',function(e){ if(e.target.closest('a.cta[href="#book"]')) px('trackCustom','OpenBooking'); });
 
 /* Industries ticker (no client names). */
 var INDUSTRIES = [
@@ -729,6 +740,11 @@ if(CONFIG.calLink){
   document.getElementById('cal-inline').innerHTML='';
   Cal("inline",{elementOrSelector:"#cal-inline",calLink:CONFIG.calLink,layout:"month_view"});
   Cal("ui",{theme:"light",hideEventTypeDetails:true,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#2C78B8"}}});
+  // a finished booking (inline calendar or popup) = Meta "Schedule" conversion, once per page
+  var booked=false;
+  function onBooked(){ if(booked) return; booked=true; px('track','Schedule',{content_name:'Free 15 minute call'}); }
+  Cal("on",{action:"bookingSuccessful",callback:onBooked});
+  Cal("on",{action:"bookingSuccessfulV2",callback:onBooked});
   /* Phones: Cal auto-picks the first free date and lists every slot, which made a
      scroll box inside the page. Show only the month grid until the visitor taps
      a date (tapping focuses the iframe and blurs this window), then open it fully. */
