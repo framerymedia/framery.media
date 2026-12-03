@@ -634,7 +634,7 @@ if(CONFIG.calLink){
   Cal("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#2C78B8"}}});
   document.querySelectorAll('a.cta[href="#book"]').forEach(function(b){
     b.setAttribute('data-cal-link',CONFIG.calLink);
-    b.setAttribute('data-cal-config','{"layout":"month_view"}');
+    b.setAttribute('data-cal-config','{"layout":"month_view","theme":"light"}');
   });
 }
 </script>
