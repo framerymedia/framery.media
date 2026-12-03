@@ -21,290 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --blue:#2C78B8; --blue-d:#225F93; --blue-dd:#163F63; --blue-l:#5B9AD0;
-  --blue-50:#EEF5FB; --blue-100:#DCEAF6;
-  --ink:#0E1B2C; --ink-2:#16202E; --muted:#5B6878; --line:#E4E8EE; --paper-2:#F4F6F9; --white:#fff;
-  --green:#15803D; --green-50:#E9F7EE;
-  --font:'Plus Jakarta Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --r:20px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{font-family:var(--font);color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img,video{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-h1,h2,h3{letter-spacing:-.03em;line-height:1.08;font-weight:800;text-wrap:balance}
-h1{font-size:clamp(38px,6.2vw,64px)}
-h2{font-size:clamp(30px,4.4vw,48px)}
-h3{font-size:19px;font-weight:700;letter-spacing:-.015em;line-height:1.25}
-p{color:var(--muted)}
-.acc{color:var(--blue);font-style:italic}
-.sec{padding:96px 0;border-top:1px solid var(--line)}
-.sec.alt{background:var(--paper-2)}
-.head{text-align:center;max-width:740px;margin:0 auto 52px}
-.head p{font-size:17.5px;margin-top:16px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:16px}
-.eyebrow::before{content:"";width:0;height:0;border-left:7px solid var(--blue);border-top:5px solid transparent;border-bottom:5px solid transparent}
-
-/* buttons */
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;color:#fff;background:var(--blue);padding:0 28px;height:54px;border-radius:999px;border:none;cursor:pointer;box-shadow:0 12px 26px -12px rgba(44,120,184,.8);transition:transform .15s,background .15s,box-shadow .15s;white-space:nowrap}
-.cta:hover{background:var(--blue-d);transform:translateY(-2px);box-shadow:0 18px 32px -14px rgba(44,120,184,.9)}
-.cta .arr{transition:transform .15s}.cta:hover .arr{transform:translateX(3px)}
-.cta.sm{height:44px;font-size:14.5px;padding:0 20px;box-shadow:none}
-.cta.white{background:#fff;color:var(--ink);box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
-.cta.white:hover{background:var(--blue-50)}
-.cta-wrap{text-align:center;margin-top:48px}
-.cta-note{font-size:13.5px;color:var(--muted);margin-top:12px}
-
-/* bar + nav */
-.bar{background:var(--ink);color:#d7e2ee;text-align:center;font-size:13.5px;font-weight:500;padding:9px 16px}
-.bar b{color:#fff}
-.bar .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ADE80;margin-right:8px;animation:pulse 1.6s infinite;vertical-align:middle}
-@keyframes pulse{50%{opacity:.3}}
-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav-in{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:#0163BA}
-.brand img{height:20px;width:auto}
-.brand b{font-weight:800}
-.brand span{font-weight:600}
-.nav-links{display:flex;gap:26px;font-size:14.5px;font-weight:500;color:var(--muted)}
-.nav-links a:hover{color:var(--ink)}
-
-/* hero */
-.hero{position:relative;padding:72px 0 40px;text-align:center;overflow:hidden;background:radial-gradient(1000px 420px at 50% -120px,rgba(44,120,184,.13),transparent 70%)}
-.hero h1{max-width:900px;margin:0 auto}
-.hero .lede{font-size:clamp(17px,2vw,19.5px);max-width:640px;margin:20px auto 0}
-.vsl{position:relative;max-width:860px;margin:30px auto 4px;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:#EEF3F9;border:1px solid var(--line);box-shadow:0 30px 70px -36px rgba(14,27,44,.4)}
-.vsl video{display:block;width:100%;height:100%}
-.vsl .snd{position:absolute;right:14px;top:14px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;background:#0163BA;color:#fff;font:600 14.5px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 10px 24px -10px rgba(1,99,186,.7)}
-.vsl.on .snd{display:none}
-@media(max-width:720px){.vsl{border-radius:14px;margin-top:22px}.vsl .snd{height:30px;padding:0 11px;gap:6px;font-size:12px;right:8px;top:8px}.vsl .snd svg{width:11px;height:11px}}
-.proofline{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;align-items:center;margin:22px 0 30px;font-size:14.5px;color:var(--muted)}
-.proofline b{color:var(--ink)}
-.proofline .sep{width:4px;height:4px;border-radius:50%;background:#c3ccd7}
-.stage{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:22px;margin-top:56px}
-.phone{width:250px;aspect-ratio:9/19;border-radius:38px;background:#0b1320;padding:10px;box-shadow:0 40px 70px -30px rgba(14,27,44,.55);position:relative;flex:none}
-.phone.side{width:210px;opacity:.95;transform:translateY(-24px)}
-.phone .screen{width:100%;height:100%;border-radius:29px;overflow:hidden;background:#1b2636;position:relative}
-.phone video{width:100%;height:100%;object-fit:cover}
-.phone .notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:70px;height:20px;border-radius:20px;background:#0b1320;z-index:2}
-.float{position:absolute;z-index:3;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -20px rgba(14,27,44,.4);text-align:left}
-.float b{display:block;font-size:24px;font-weight:800;color:var(--green);line-height:1.05;letter-spacing:-.02em}
-.float span{font-size:12.5px;color:var(--muted);font-weight:500}
-.f1{top:40px;left:calc(50% - 400px);animation:bob 5s ease-in-out infinite}
-.f2{top:150px;right:calc(50% - 410px);animation:bob 5s ease-in-out infinite 1.2s}
-.f3{bottom:30px;left:calc(50% - 380px);animation:bob 5s ease-in-out infinite 2.4s}
-@keyframes bob{50%{transform:translateY(-8px)}}
-
-/* ticker */
-.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;background:#fff;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track{display:flex;gap:14px;width:max-content;animation:scroll 50s linear infinite}
-.ticker:hover .track{animation-play-state:paused}
-@keyframes scroll{to{transform:translateX(-50%)}}
-.chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:14px;font-weight:600;color:#334155;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
-.chip b{color:var(--green)}
-
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px;text-align:center}
-.stat b{display:block;font-size:clamp(30px,3.6vw,40px);font-weight:800;color:var(--ink);line-height:1;letter-spacing:-.03em}
-.stat b em{color:var(--blue);font-style:normal}
-.stat span{display:block;margin-top:8px;font-size:14px;color:var(--muted);font-weight:500}
-
-/* results */
-.results{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.res{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
-.res:hover{transform:translateY(-3px);box-shadow:0 24px 44px -28px rgba(14,27,44,.45)}
-.res .top{padding:18px 20px 14px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.res .top h3{font-size:16px}
-.res .top small{display:block;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.4}
-.res .metric{flex:none;font-size:15px;font-weight:800;color:var(--green);background:var(--green-50);border-radius:999px;padding:4px 11px;white-space:nowrap}
-.res .shot{margin:0 12px 12px;border-radius:12px;overflow:hidden;background:var(--paper-2);border:1px solid var(--line);flex:1;display:flex;align-items:center;cursor:zoom-in}
-.res .shot img{width:100%;height:auto}
-.fineprint{text-align:center;font-size:13px;color:var(--muted);margin-top:22px}
-
-/* work */
-.tabs{display:flex;justify-content:center;margin:-16px 0 34px}
-.tabs-in{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px}
-.tab{border:none;background:none;font-weight:700;font-size:14.5px;color:var(--muted);padding:0 20px;height:44px;border-radius:999px;cursor:pointer;transition:.15s}
-.tab.on{background:var(--ink);color:#fff}
-.gallery{display:flex;gap:16px;align-items:flex-start}.gallery .col{flex:1;min-width:0}
-.item{break-inside:avoid;margin-bottom:16px;border-radius:16px;overflow:hidden;position:relative;background:#0b1320;border:1px solid var(--line);cursor:zoom-in;transition:transform .15s,box-shadow .15s}
-.item:hover{transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(14,27,44,.45)}
-.item img,.item video{width:100%;height:auto}
-.item .tag{position:absolute;left:10px;bottom:10px;background:rgba(14,27,44,.7);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
-.play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .2s}
-.play::after{content:"";width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%232C78B8'/%3E%3C/svg%3E") 55% center/24px no-repeat;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.item.playing .play{opacity:0}
-
-/* services */
-.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.svc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 22px}
-.svc .ic{width:46px;height:46px;border-radius:13px;background:var(--blue-50);display:grid;place-items:center;margin-bottom:16px}
-.svc .ic svg{width:22px;height:22px;stroke:var(--blue)}
-.svc h3{margin-bottom:6px}
-.svc p{font-size:14.5px}
-.svc ul{list-style:none;margin-top:14px;display:grid;gap:7px}
-.svc li{font-size:14px;color:#33404f;display:flex;gap:8px}
-.svc li::before{content:"✓";color:var(--blue);font-weight:800}
-
-/* fit */
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:960px;margin:0 auto}
-.fitcard{border-radius:var(--r);padding:30px 28px;border:1px solid var(--line);background:#fff}
-.fitcard.yes{border-color:var(--blue-100);box-shadow:0 20px 40px -32px rgba(44,120,184,.7)}
-.fitcard h3{margin-bottom:16px;display:flex;align-items:center;gap:10px}
-.fitcard h3 i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;color:#fff;background:var(--blue)}
-.fitcard.no h3 i{background:#94a3b8}
-.fitcard ul{list-style:none;display:grid;gap:11px}
-.fitcard li{font-size:15.5px;color:#26313f;padding-left:22px;position:relative}
-.fitcard li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
-.fitcard.no li::before{background:#cbd5e1}
-
-/* testimonials: raw screenshots, no styling on top */
-.shots{display:flex;gap:14px;align-items:flex-start}
-.shots .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
-.shots img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#0b141a;cursor:zoom-in}
-.shots-more{display:none;margin:18px auto 0;height:46px;padding:0 24px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
-.chatnote{text-align:center;font-size:13px;color:var(--muted);margin-top:10px}
-
-/* compare */
-.compare{max-width:960px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.crow{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;border-bottom:1px solid var(--line)}
-.crow:last-child{border-bottom:none}
-.crow>div{padding:16px 20px;font-size:15px;display:flex;align-items:center}
-.crow>div:not(:first-child){justify-content:center;text-align:center}
-.crow.h>div{font-weight:700;font-size:14.5px;background:var(--paper-2)}
-.crow .us{background:var(--blue-50);font-weight:600;color:var(--blue-dd)}
-.crow.h .us{background:var(--blue);color:#fff}
-.yes{color:var(--blue);font-weight:800;font-size:18px}.no{color:#c0c7d0;font-weight:800;font-size:18px}
-
-/* faq */
-.faq{max-width:820px;margin:0 auto}
-details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
-details[open]{border-color:var(--blue-100);box-shadow:0 14px 30px -24px rgba(44,120,184,.6)}
-summary{padding:20px 24px;font-weight:700;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(var(--blue),var(--blue)) center/12px 2px no-repeat,linear-gradient(var(--blue),var(--blue)) center/2px 12px no-repeat,var(--blue-50);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 24px 22px;font-size:15.5px}
-
-/* final + booking */
-
-/* pricing + booking */
-.pricing{background:var(--ink);color:#fff;padding:96px 0;position:relative;overflow:hidden}
-.pricing::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(44,120,184,.32),transparent 65%);top:-450px;left:50%;transform:translateX(-50%)}
-.pricing .wrap{position:relative}
-.pricing .head h2{color:#fff}.pricing .head p{color:#b8c6d6}
-.pricing .eyebrow{color:#b8c6d6}
-.pricing .acc{color:#7FB8EA}
-.price-grid{display:grid;grid-template-columns:1fr;gap:22px;max-width:1040px;margin:0 auto}
-.plan ul{grid-template-columns:1fr 1fr;column-gap:24px}
-.plan{background:#fff;color:var(--ink);border-radius:24px;padding:32px 30px;display:flex;flex-direction:column;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-.plan .tag{align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);background:var(--blue-50);border-radius:999px;padding:5px 12px}
-.plan .amt{display:flex;align-items:baseline;gap:8px;margin:18px 0 4px}
-.plan .amt b{font-size:clamp(46px,5.4vw,60px);font-weight:800;letter-spacing:-.04em;line-height:1}
-.plan .amt span{font-size:17px;font-weight:600;color:var(--muted)}
-.plan .sub{font-size:14px}
-.plan ul{list-style:none;display:grid;gap:11px;margin:24px 0 28px;padding-top:22px;border-top:1px solid var(--line)}
-.plan li{display:flex;gap:10px;font-size:15.5px;color:#26313f;line-height:1.45}
-.plan li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--blue-50);color:var(--blue);font-weight:800;font-size:12.5px;display:grid;place-items:center;margin-top:1px}
-.plan .cta{margin-top:auto;width:100%}
-.plan .cta-note{text-align:center}
-.cal-card{position:relative;background:#fff;border-radius:24px;padding:8px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);display:flex;flex-direction:column}
-.cal-card .cal-h{padding:16px 18px 6px;font-weight:700;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:8px}
-.cal-card .cal-h i{width:8px;height:8px;border-radius:50%;background:#22C55E;flex:none}
-.cal-inline{width:100%;min-height:420px;border-radius:18px;overflow:hidden}
-.price-pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 16px;margin-bottom:22px;box-shadow:0 8px 20px -14px rgba(14,27,44,.35)}
-.price-pill b{color:#fff;background:var(--blue);border-radius:999px;padding:3px 10px;font-size:13.5px}
-.cal-fallback{text-align:center;padding:80px 24px;color:var(--muted)}
-.cal-tip{display:none;text-align:center;font-size:13.5px;color:var(--muted);padding:8px 0 12px}
-.cal-tip.off{display:none!important}
-.cal-fallback h3{color:var(--ink);margin-bottom:10px}
-.cal-fallback .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-
-/* footer */
-footer{background:var(--paper-2);border-top:1px solid var(--line);padding:56px 0 34px}
-.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding-bottom:30px;border-bottom:1px solid var(--line)}
-.foot p{font-size:14.5px;margin-top:12px;max-width:34ch}
-.foot h4{font-size:14px;margin-bottom:12px}
-.foot a.brand{display:flex;margin-bottom:12px}
-.pay{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:18px 0 14px}.pay-l{font-size:11.5px;font-weight:600;color:var(--muted);margin-right:3px}.pay .chip{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px;background:#fff;border:1px solid var(--line);border-radius:5px;font-size:inherit}.pay .chip svg{height:13px;width:auto}.pay .chip svg[viewBox="0 0 32 32"][width="34"]{height:20px}.pay .chip b{font-size:10.5px;font-weight:600;color:var(--ink)}.pay .chip.txt b{color:var(--muted)}
-
-.foot a{display:block;font-size:14.5px;color:var(--muted);margin-bottom:9px}.foot a:hover{color:var(--ink)}
-footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
-
-/* sticky mobile cta */
-.mcta{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;transition:transform .25s,opacity .25s}
-.mcta.hide{transform:translateY(120%);opacity:0}
-.mcta .cta{width:100%}
-
-/* lightbox */
-.lb{position:fixed;inset:0;background:rgba(6,12,22,.9);display:none;align-items:center;justify-content:center;padding:24px;z-index:90}
-.lb.on{display:flex}
-.lb img,.lb video{max-width:min(1100px,100%);max-height:88vh;border-radius:12px;background:#000}
-.lb button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:none;background:#fff;font-size:22px;cursor:pointer}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none}.track,.f1,.f2,.f3,.bar .dot{animation:none}}
-
-@media(max-width:1020px){
-  .services{grid-template-columns:1fr 1fr}
-  .results{grid-template-columns:1fr 1fr}
-  .stats{grid-template-columns:1fr 1fr}
-  .nav-links{display:none}
-  .sec{padding:76px 0}
-  .f1{left:12px}.f2{right:12px}.f3{left:24px}
-  .price-grid{max-width:640px}
-  .plan ul{grid-template-columns:1fr}
-  .pricing{padding:76px 0}
-}
-@media(max-width:760px){
-  .phone.side{display:none}
-  .stage{margin-top:40px}
-  .float{padding:10px 12px}.float b{font-size:20px}
-  .f1{top:10px;left:0}.f2{top:auto;bottom:150px;right:0}.f3{bottom:10px;left:0}
-  .fit{grid-template-columns:1fr}
-}
-@media(max-width:640px){
-  .services,.results{grid-template-columns:1fr}
-  .shots .col{gap:12px}
-  .results:not(.all) .res:nth-child(n+5){display:none}
-  .results.all+.shots-more{display:none}
-  .sec .cta-wrap{display:none}
-  .head h2 .acc{display:block}
-  .shots:not(.all) img.more{display:none}
-  .shots-more{display:block}
-  .shots.all+.shots-more{display:none}
-  .foot{grid-template-columns:1fr}
-  .crow{grid-template-columns:1.3fr .9fr .9fr .9fr}
-  .crow>div{padding:12px 8px;font-size:12.5px}
-  .nav-in .cta{display:none}
-  .mcta{display:block}
-  .bx{display:none}
-  .hero .eyebrow{font-size:12px;gap:6px;display:block;text-align:center;text-wrap:balance}
-  .hero .eyebrow::before{display:inline-block;margin-right:6px;vertical-align:1px}
-  .price-pill{font-size:13px;padding:6px 6px 6px 14px}
-  .proofline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12.5px;line-height:1.3;margin:22px 0 28px}
-  .proofline .sep{display:none}
-  .proofline span{display:flex;flex-direction:column;align-items:center;text-align:center}
-  .proofline b{font-size:20px;letter-spacing:-.02em}
-  .wrap{padding-left:22px;padding-right:22px}
-  body{padding-bottom:78px}
-  .gallery{gap:10px}.item{margin-bottom:10px;border-radius:12px}
-  .tab{padding:0 14px}
-  .hero{padding-top:52px}
-  .cal-inline{min-height:0}
-  .cal-inline.clip{overflow:hidden;transition:height .35s ease}
-  .cal-tip{display:block}
-}
-</style>
+<link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2863099624083535&amp;ev=PageView&amp;noscript=1"></noscript>
@@ -349,66 +66,9 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
 <!-- ===== TICKER ===== -->
 <div class="ticker" aria-label="Industries we've grown"><div class="track" id="ticker"></div></div>
 
-<!-- ===== PRICING + BOOKING (Cal.com inline embed) ===== -->
-<section class="pricing" id="pricing">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">One simple plan</span>
-      <h2>Your whole Instagram, done for you. <span class="acc">₹9,999 a month.</span></h2>
-      <p>No packages to compare, no hidden extras. Book a free 15-minute call and we'll show you the plan for your business.</p>
-    </div>
-    <div class="price-grid" id="book">
-      <div class="plan rv">
-        <span class="tag">Growth plan</span>
-        <div class="amt"><b>₹9,999</b><span>/ month</span></div>
-        <p class="sub">Ad spend is paid straight to Meta from your own card.</p>
-        <ul>
-          <li>Feed posts &amp; carousels, designed for your brand</li>
-          <li>Reels, scripted and edited for you</li>
-          <li>Stories, captions &amp; hashtags</li>
-          <li>Monthly content calendar, published for you</li>
-          <li>Meta ad campaign with fresh creatives</li>
-          <li>Ads checked every day</li>
-          <li>Month to month, cancel any time</li>
-        </ul>
-        <a class="cta" href="#book">Book a free call <span class="arr">→</span></a>
-        <p class="cta-note">Or pick a time on the calendar</p>
-      </div>
-      <div class="cal-card rv">
-        <div class="cal-h"><i></i>Pick a time for your free 15-minute call</div>
-        <div id="cal-inline" class="cal-inline">
-          <div class="cal-fallback" id="calFallback">
-            <h3>Book your free call</h3>
-            <p>Open our booking page to pick a time.</p>
-            <div class="row" id="contactBtns"></div>
-          </div>
-        </div>
-        <p class="cal-tip" id="calTip">Tap a date to see the times</p>
-      </div>
-    </div>
-  </div>
-</section>
+<div data-block="pricing"></div>
 
-<!-- ===== RESULTS ===== -->
-<section class="sec alt" id="results">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">Client results</span>
-      <h2>Real numbers. <span class="acc">Real ad accounts.</span></h2>
-      <p>Straight from Meta Ads Manager. Orders, enquiries and leads, not just likes.</p>
-    </div>
-    <div class="stats rv">
-      <div class="stat"><b>50<em>+</em></b><span>Businesses grown</span></div>
-      <div class="stat"><b>4,700<em>+</em></b><span>Enquiries &amp; leads</span></div>
-      <div class="stat"><b>1,800<em>+</em></b><span>Online orders</span></div>
-      <div class="stat"><b>9<em>x</em></b><span>Best return on ad spend</span></div>
-    </div>
-    <div class="results" id="resultsGrid"></div>
-    <button class="shots-more" id="resultsMore" type="button">See more results</button>
-    <p class="fineprint">Client names hidden for privacy. Results vary by business, budget and offer.</p>
-    <div class="cta-wrap rv"><a class="cta" href="#book">Book a free call <span class="arr">→</span></a></div>
-  </div>
-</section>
+<div data-block="results"></div>
 
 <!-- ===== OUR WORK ===== -->
 <section class="sec" id="work">
@@ -423,10 +83,12 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
       <button class="tab" data-tab="posts" role="tab">Posts</button>
       <button class="tab" data-tab="reels" role="tab">Reels &amp; video</button>
     </div></div>
-    <div class="gallery" id="gallery"></div>
-    <div class="cta-wrap rv"><a class="cta" href="#book">Book a free call <span class="arr">→</span></a></div>
+    <div class="gallery teaser" id="gallery" data-limit="12"></div>
+    <a class="seeall" href="work.html">See all our content <span class="arr">→</span></a>
   </div>
 </section>
+
+<div data-block="pband"></div>
 
 <!-- ===== SERVICES ===== -->
 <section class="sec alt" id="services">
@@ -434,13 +96,12 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
     <div class="head rv">
       <span class="eyebrow">What we do</span>
       <h2>Everything your Instagram needs. <span class="acc">Done for you.</span></h2>
-      <p>One team handles your content, your reels and your ads, so your page works while you work.</p>
     </div>
     <div class="services">
-      <div class="svc rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div><h3>Posts &amp; carousels</h3><p>On-brand designs that make people stop scrolling.</p><ul><li>Feed posts &amp; carousels</li><li>Stories every week</li><li>Captions &amp; hashtags</li></ul></div>
-      <div class="svc rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 9l4 3-4 3z"/></svg></div><h3>Reels</h3><p>Short videos scripted and edited to reach new customers.</p><ul><li>Hooks &amp; scripts</li><li>Editing &amp; subtitles</li><li>Motion graphics &amp; AI video</li></ul></div>
-      <div class="svc rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg></div><h3>Meta ads</h3><p>Instagram &amp; Facebook ads that bring enquiries and orders.</p><ul><li>Campaign setup</li><li>Fresh ad creatives</li><li>Checked every day</li></ul></div>
-      <div class="svc rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h3>Page management</h3><p>A monthly plan, published on time, every time.</p><ul><li>Content calendar</li><li>Scheduling &amp; posting</li><li>Profile optimisation</li></ul></div>
+      <div class="svc rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div><h3>Posts &amp; carousels</h3><ul><li>Feed posts &amp; carousels</li><li>Stories every week</li><li>Captions &amp; hashtags</li></ul></div>
+      <div class="svc rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 9l4 3-4 3z"/></svg></div><h3>Reels</h3><ul><li>Hooks &amp; scripts</li><li>Editing &amp; subtitles</li><li>Motion graphics &amp; AI video</li></ul></div>
+      <div class="svc rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg></div><h3>Meta ads</h3><ul><li>Campaign setup</li><li>Fresh ad creatives</li><li>Checked every day</li></ul></div>
+      <div class="svc rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h3>Page management</h3><ul><li>Content calendar</li><li>Scheduling &amp; posting</li><li>Profile optimisation</li></ul></div>
     </div>
     <div class="cta-wrap rv"><a class="cta" href="#book">Book a free call <span class="arr">→</span></a></div>
   </div>
@@ -451,7 +112,7 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
   <div class="wrap">
     <div class="head rv">
       <span class="eyebrow">Who it's for</span>
-      <h2>Let's make sure <span class="acc">it's a fit.</span></h2>
+      <h2>Let's make sure <span class="acc">you're a fit.</span></h2>
     </div>
     <div class="fit">
       <div class="fitcard yes rv"><h3><i>✓</i>Great fit</h3><ul>
@@ -470,20 +131,9 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
   </div>
 </section>
 
-<!-- ===== CLIENT CHATS ===== -->
-<section class="sec alt" id="testimonials">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">In their words</span>
-      <h2>Straight from <span class="acc">the client chat.</span></h2>
-      <p>Screenshots from our client chats, as they came in. Tap any to zoom.</p>
-    </div>
-    <div class="shots" id="shots"></div>
-    <button class="shots-more" id="shotsMore" type="button">See more client chats</button>
-    <p class="chatnote">Client names blurred for privacy.</p>
-    <div class="cta-wrap rv"><a class="cta" href="#book">Book a free call <span class="arr">→</span></a></div>
-  </div>
-</section>
+<div data-block="pband"></div>
+
+<div data-block="testimonials"></div>
 
 <!-- ===== COMPARISON ===== -->
 <section class="sec" id="why">
@@ -500,274 +150,16 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
       <div class="crow"><div>Ads checked every day</div><div class="us"><span class="yes">✓</span></div><div><span class="no">✕</span></div><div><span class="no">✕</span></div></div>
       <div class="crow"><div>No long contracts</div><div class="us"><span class="yes">✓</span></div><div><span class="yes">✓</span></div><div><span class="no">✕</span></div></div>
     </div>
-    <div class="cta-wrap rv"><a class="cta" href="#book">Book a free call <span class="arr">→</span></a></div>
   </div>
 </section>
 
-<!-- ===== FAQ ===== -->
-<section class="sec alt" id="faq">
-  <div class="wrap">
-    <div class="head rv"><span class="eyebrow">FAQ</span><h2>Questions, <span class="acc">answered.</span></h2></div>
-    <div class="faq">
-      <details open><summary>What happens on the free call?</summary><p>In 15 minutes we look at your Instagram, your goals and your competitors, then tell you what we'd do for you. No pressure, and you keep the ideas either way.</p></details>
-      <details><summary>How much does it cost?</summary><p>₹9,999 a month for everything: posts, reels, stories, captions, your content calendar and your Meta ad campaign, managed every day. Your ad spend goes straight to Meta on top of that, at whatever budget suits you.</p></details>
-      <details><summary>Do I pay for ads separately?</summary><p>Yes. Ad spend is paid straight to Meta from your own card, so you always see exactly what's spent. Our fee covers the planning, creatives and daily management.</p></details>
-      <details><summary>Do I need to be on camera or do shoots?</summary><p>No. We can work with your existing photos and videos, make motion-graphic and AI video, and tell you exactly what to film if you want more.</p></details>
-      <details><summary>How soon will I see results?</summary><p>Your first posts usually go live within a week of onboarding. Ads can start bringing enquiries in the first few weeks; organic growth builds month on month.</p></details>
-      <details><summary>Is there a long contract?</summary><p>No. It's month to month, and you can cancel any time.</p></details>
-    </div>
-  </div>
-</section>
+<div data-block="pband"></div>
 
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div><a class="brand" href="#top"><img src="assets/fm-logo.svg" alt="" width="40" height="20"><b>Framery <span>Media</span></b></a><p>Social media marketing for small businesses.</p></div>
-      <div><h4>Explore</h4><a href="#results">Results</a><a href="#work">Our work</a><a href="#faq">FAQ</a></div>
-      <div><h4>Get in touch</h4><a href="#book">Book a free call</a><span id="footContacts"></span></div>
-    </div>
-    <div class="pay"><span class="pay-l">We accept</span><span class="chip" title="Visa"><svg viewBox="0 0 32 32" width="34" height="34" fill="#1A1F71" aria-hidden="true"><path d="M23.26 11.495a6.7 6.7 0 0 0-2.323-.401c-2.557 0-4.364 1.292-4.375 3.141-.021 1.359 1.281 2.125 2.265 2.583 1.011.469 1.349.761 1.344 1.177-.005.641-.808.927-1.547.927-1.027 0-1.584-.14-2.443-.5l-.319-.151-.364 2.136c.625.255 1.745.479 2.901.5 2.724 0 4.5-1.281 4.52-3.256.021-1.083-.676-1.905-2.161-2.583-.896-.437-1.457-.735-1.457-1.183 0-.396.479-.812 1.479-.812a4.8 4.8 0 0 1 1.937.359l.245.109.359-2.057zm6.647-.224h-2c-.625 0-1.089.167-1.365.787l-3.844 8.713h2.719l.548-1.427 3.317.005c.083.333.317 1.421.317 1.421H32zm-17.027-.078h2.589l-1.62 9.504H11.26l1.62-9.509zm-6.583 5.234.265 1.323 2.536-6.479h2.745l-4.084 9.484H5.026l-2.24-8.031a.5.5 0 0 0-.245-.317A11 11 0 0 0 0 11.464l.031-.199h4.177c.563.021 1.021.199 1.177.803l.912 4.364zm20.406.974 1.037-2.661c-.016.025.213-.547.343-.907l.177.817.6 2.745h-2.157z"/></svg></span><span class="chip" title="Mastercard"><svg viewBox="0 0 38 24" width="32" height="20" aria-hidden="true"><circle cx="13" cy="12" r="11" fill="#EB001B"/><circle cx="25" cy="12" r="11" fill="#F79E1B" fill-opacity=".9"/></svg><b>Mastercard</b></span><span class="chip" title="PayPal"><svg viewBox="0 0 32 32" width="18" height="18" fill="#003087" aria-hidden="true"><path d="M10.962 18.494c-.219 1.2-1.087 6.794-1.344 8.375-.019.113-.063.156-.188.156H4.768a.76.76 0 0 1-.756-.869L7.675 2.912a1.27 1.27 0 0 1 1.25-1.056c9.519 0 10.319-.231 12.75.713 3.756 1.456 4.1 4.969 2.75 8.769-1.344 3.913-4.531 5.594-8.756 5.644-2.712.044-4.344-.438-4.706 1.512zM26.319 9.5c-.113-.081-.156-.113-.188.081a15 15 0 0 1-.55 2.1c-2.494 7.113-9.406 6.494-12.781 6.494-.381 0-.631.206-.681.587-1.412 8.775-1.694 10.606-1.694 10.606-.063.444.219.806.662.806h3.969c.538 0 .981-.394 1.088-.931.044-.337-.069.381.9-5.706.288-1.375.894-1.231 1.831-1.231 4.438 0 7.9-1.8 8.931-7.019.406-2.175.288-4.463-1.487-5.788z"/></svg><b>PayPal</b></span><span class="chip" title="USDT"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#26A17B"/><path d="M6.5 6.8h11v2.6h-4.2v1.3c2.6.2 4.5.8 4.5 1.5s-1.9 1.3-4.5 1.5v4.6h-2.6v-4.6c-2.6-.2-4.5-.8-4.5-1.5s1.9-1.3 4.5-1.5V9.4H6.5z" fill="#fff"/></svg><b>USDT</b></span><span class="chip txt" title="UPI"><b>UPI</b></span><span class="chip txt" title="Bank transfer"><b>Bank transfer</b></span></div>
-    <small>© <span id="yr"></span> Framery Media. Not affiliated with Instagram or Meta. Results vary by business.</small>
-  </div>
-</footer>
+<div data-block="faq"></div>
 
-<div class="mcta" id="mcta"><a class="cta" href="#book">Book a free call <span class="arr">→</span></a></div>
-<div class="lb" id="lb" role="dialog" aria-modal="true"><button aria-label="Close">×</button><div id="lbIn"></div></div>
+<div data-block="footer"></div>
 
-<script>
-/* =====================================================================
-   SITE CONFIG — the only place most edits are needed.
-   ===================================================================== */
-var CONFIG = {
-  calLink:   "framery/discovery-call",
-  instagram: "",   // TODO e.g. "https://instagram.com/framerymedia"
-  whatsapp:  "",   // TODO e.g. "https://wa.me/91XXXXXXXXXX"
-  metaPixelId: "2863099624083535"  // Meta pixel ID from Events Manager (digits only). Empty = no pixel.
-};
-
-/* Meta pixel: PageView on load, OpenBooking when a "Book a free call" button is
-   tapped, Schedule when a Cal.com booking completes (see the Cal block below). */
-if(CONFIG.metaPixelId){
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq.disablePushState=true; // in-page #links are not new page views
-  fbq('init',CONFIG.metaPixelId);
-  fbq('track','PageView');
-}
-function px(){ if(window.fbq) window.fbq.apply(window,arguments); }
-document.addEventListener('click',function(e){ if(e.target.closest('a.cta[href="#book"]')) px('trackCustom','OpenBooking'); });
-
-/* Industries ticker (no client names). */
-var INDUSTRIES = [
-  {t:"Skincare brand", m:"1,014 orders"},{t:"Car-care products", m:"9.0x ROAS"},{t:"Kitchenware", m:"4.96x ROAS"},
-  {t:"Wire manufacturer", m:"₹6 / enquiry"},{t:"Online music classes", m:"614 enquiries"},{t:"Travel agency", m:"591 enquiries"},
-  {t:"Fashion studio", m:"401 leads"},{t:"Hotels", m:"370 enquiries"},{t:"Entertainment venue", m:"500 enquiries"},
-  {t:"Courier service", m:"₹1.32 / visit"},{t:"Ayurveda clinic"},{t:"Real estate"},{t:"Bakery"},{t:"Laundry service"},{t:"Furniture"},{t:"Fitness coaching"}
-];
-
-/* Result cards. Screenshots are cropped to the numbers only (no client names). */
-var RESULTS = [
-  {img:"assets/results/skincare-orders.jpg", metric:"1,014 orders", title:"Skincare brand", text:"₹94 per order from one campaign over 3 months"},
-  {img:"assets/results/carcare-9x.jpg", metric:"9.0x ROAS", title:"Car-care products", text:"99 orders from ₹5,965 in ad spend"},
-  {img:"assets/results/carcare-7x.jpg", metric:"7.6x ROAS", title:"Car-care products", text:"123 orders at ₹60 each"},
-  {img:"assets/results/kitchenware-roas.jpg", metric:"4.96x ROAS", title:"Kitchenware brand", text:"103 orders on a ₹499 product"},
-  {img:"assets/results/haircare-roas.jpg", metric:"4.7x ROAS", title:"Haircare brand", text:"198 orders from retargeting at ₹100 each"},
-  {img:"assets/results/wires-enquiries.jpg", metric:"1,000+ enquiries", title:"Wire manufacturer", text:"₹6 per WhatsApp enquiry, 5–6 new customers"},
-  {img:"assets/results/music-enquiries.jpg", metric:"614 enquiries", title:"Online music classes", text:"₹8 per enquiry for a guitar course"},
-  {img:"assets/results/travel-enquiries.jpg", metric:"591 enquiries", title:"Travel agency", text:"₹16 per enquiry for a holiday package"},
-  {img:"assets/results/venue-enquiries.jpg", metric:"500 enquiries", title:"Entertainment venue, Kochi", text:"₹12 per WhatsApp enquiry, 88K people reached"},
-  {img:"assets/results/fashion-leads.jpg", metric:"401 leads", title:"Fashion studio", text:"₹22 per lead form"},
-  {img:"assets/results/hotels-enquiries.jpg", metric:"370 enquiries", title:"Two hotels", text:"₹9–17 per enquiry, plus 250K+ people reached"},
-  {img:"assets/results/courier-enquiries.jpg", metric:"263 enquiries", title:"Courier service", text:"Plus 1,193 site visits at ₹1.32 each"},
-  {img:"assets/results/restaurant-leads.jpg", metric:"169 leads", title:"Heritage restaurant", text:"Plus 131 WhatsApp chats at ₹13.65 each"},
-  {img:"assets/results/laundry-google.jpg", metric:"31.4K clicks", title:"Laundry service · Google Ads", text:"451K impressions at ₹13.23 a click"},
-  {img:"assets/results/dental-google.jpg", metric:"24 conversions", title:"Dental clinic · Google Ads", text:"1,660 clicks in two months"},
-  {img:"assets/results/music-enquiries-2.jpg", metric:"589 enquiries", title:"Online music classes", text:"A second campaign, ₹14.89 per enquiry"},
-  {img:"assets/results/carcare-6x.jpg", metric:"6.8x ROAS", title:"Car-care products", text:"39 orders in 30 days on a 6-in-1 combo"},
-  {img:"assets/results/carcare-cloth-4x.jpg", metric:"4.8x ROAS", title:"Car-care products", text:"35 orders on a microfiber drying cloth"},
-  {img:"assets/results/skincare-118.jpg", metric:"118 orders", title:"Skincare brand", text:"₹215 per order, 2.3x back on ad spend"},
-  {img:"assets/results/skincare-reach.jpg", metric:"2.3M reached", title:"Skincare brand · awareness", text:"₹3.84 per 1,000 people reached"},
-  {img:"assets/results/skincare-traffic.jpg", metric:"15.2K visits", title:"Skincare brand", text:"₹0.89 per visit to their website"},
-  {img:"assets/results/kitchenware-traffic.jpg", metric:"4,180 visits", title:"Kitchenware brand", text:"₹0.46 per visit, 108K people reached"}
-];
-
-/* Portfolio tabs. w/h keep the layout steady while images load. */
-var WORK = {
-  ads: [
-    ["bumbledry",1080,1080,"Laundry"],["11",1080,1080,"Furniture"],["aimhigh-1",1080,1080,"Education"],["clearcastle-1",1080,1350,"Dental aligners"],
-    ["1-3",1080,1080,"Bridal makeup"],["1-4",607,1080,"Healthy meals"],["17",1080,1080,"Honey"],["9",607,1080,"Office chairs"],
-    ["pcod-coach",1080,1080,"Fitness coaching"],["aushadhm",1080,1350,"Ayurveda"],["adisutra",1080,1080,"Health supplement"],["4",1080,1080,"Food brand"],
-    ["15",1080,1080,"Fitness"],["1",1080,1080,"Saffron"],["12",1080,1080,"Laundry"],
-    ["2-s",1080,1080,"Furniture"],["aimhigh-2",1080,1080,"Education"],["clearcastle-2",1080,1350,"Dental aligners"],["1-5",1080,1080,"Bridal makeup"],
-    ["6",1080,1080,"Healthy meals"],["2-1",1080,1080,"Honey"],["8-1",607,1080,"Office chairs"],["2",1080,1080,"Laundry"],
-    ["4-s",1080,1080,"Furniture"]
-  ],
-  posts: [
-    ["ayurveda-1",864,1080,"Ayurveda"],["cake",864,1080,"Bakery"],["skip-laundry-day",864,1080,"Laundry"],["lekha-3",864,1080,"Ayurveda"],
-    ["14",607,1080,"Education"],["carousal",1080,450,"Carousel"],["ayurveda-2",864,1080,"Ayurveda"],["valentines-offer",864,1080,"Laundry"],
-    ["15",607,1080,"Education"],["ayurveda-3",864,1080,"Ayurveda"]
-  ],
-  reels: [
-    ["recliner",720,1280,"Furniture"],["reel1",540,960,"Interior design"],["gym-motivation",720,1280,"Fitness"],["healthy-meals",720,1280,"Healthy meals"],
-    ["office-chair",720,1280,"Office chairs"],["books",720,1276,"Books"],["wellness-food",720,1280,"Health product"],["medical-tourism-2",720,1280,"Medical tourism"],
-    ["hybrid-gym",720,1280,"Gym"],["software",720,1280,"Software"],["yoga-school",1280,720,"Yoga school"],["spices",720,1280,"Spices"],
-    ["saas-explainer",720,1280,"SaaS"],["wellness-outdoors",720,1280,"Wellness retreat"],["supplement-nature",720,1280,"Health supplement"],["tech-startup",720,1280,"Tech startup"],
-    ["ai-for-professionals",720,1280,"Education"],["medical-tourism-1",720,1280,"Healthcare"],["al-hana-reel-1",540,960,"Event decor"],["cuisine-spices",960,540,"AI video · Food"],
-    ["reel-2",540,960,"Dental clinic"],["ayurveda-spa",960,540,"AI video · Ayurveda"],["reel4",540,960,"Motion graphics"],["1",540,960,"Furniture"],
-    ["reel6",540,960,"Interior design"]
-  ]
-};
-
-/* Client chat screenshots in assets/testimonials/ (names blurred). [file name, width, height] */
-var SHOTS = [
-  ["wires-customers",605,246],["guitar-review",865,408],["ayurveda-review",716,818],["travel-thanks",828,331],
-  ["guitar-leads",805,576],["clar",865,460],["website-thanks",630,150],["interiors-feedback",632,1165],
-  ["guitar-15-18",477,290],["logo-thanks",760,243],["fitness-booked",736,162],["guitar-conversion",828,119],["food-thanks",887,210],["website-wrapup",484,432]
-];
-
-/* =====================================================================
-   RENDERING — no edits needed below this line.
-   ===================================================================== */
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-
-// ticker (duplicated for a seamless loop)
-(function(){
-  var h=INDUSTRIES.map(function(i){return '<span class="chip">'+esc(i.t)+(i.m?' <b>'+esc(i.m)+'</b>':'')+'</span>';}).join('');
-  document.getElementById('ticker').innerHTML=h+h;
-})();
-
-// results
-document.getElementById('resultsGrid').innerHTML=RESULTS.map(function(r){
-  return '<div class="res rv"><div class="top"><div><h3>'+esc(r.title)+'</h3><small>'+esc(r.text)+'</small></div><span class="metric">'+esc(r.metric)+'</span></div>'+
-    '<div class="shot"><img src="'+esc(r.img)+'" alt="Meta Ads Manager results: '+esc(r.metric)+' for a '+esc(r.title.toLowerCase())+'" loading="lazy" data-zoom></div></div>';
-}).join('');
-
-// portfolio tabs
-var gal=document.getElementById('gallery');
-var curTab='ads',curCols=0;
-function nCols(){var w=gal.clientWidth||window.innerWidth;return w<560?2:w<800?3:4;}
-function renderWork(tab){
-  curTab=tab; var n=nCols(); curCols=n;
-  var cards=(WORK[tab]||[]).map(function(it){
-    var base='assets/work/'+tab+'/'+it[0], ar='aspect-ratio:'+it[1]+'/'+it[2];
-    if(tab==='reels') return '<div class="item" data-video="'+base+'.mp4"><video src="'+base+'.mp4" poster="'+base+'.jpg" muted loop playsinline preload="none" style="'+ar+'"></video><span class="play"></span><span class="tag">'+esc(it[3])+'</span></div>';
-    return '<div class="item"><img src="'+base+'.jpg" alt="'+esc(it[3])+' '+(tab==='ads'?'ad creative':'post')+' by Framery Media" loading="lazy" width="'+it[1]+'" height="'+it[2]+'" style="'+ar+'" data-zoom><span class="tag">'+esc(it[3])+'</span></div>';
-  });
-  var cols=[],hs=[];for(var c=0;c<n;c++){cols.push([]);hs.push(0);}
-  (WORK[tab]||[]).forEach(function(it,i){var k=hs.indexOf(Math.min.apply(null,hs));cols[k].push(cards[i]);hs[k]+=it[2]/it[1]+0.05;});
-  gal.innerHTML=cols.map(function(c){return '<div class="col">'+c.join('')+'</div>';}).join('');
-  gal.querySelectorAll('.item[data-video]').forEach(function(card){
-    var v=card.querySelector('video');
-    card.addEventListener('mouseenter',function(){v.play().then(function(){card.classList.add('playing');}).catch(function(){});});
-    card.addEventListener('mouseleave',function(){v.pause();card.classList.remove('playing');});
-    card.addEventListener('click',function(){openLB('<video src="'+card.dataset.video+'" controls autoplay playsinline></video>');});
-  });
-}
-document.getElementById('tabs').addEventListener('click',function(e){
-  var b=e.target.closest('.tab'); if(!b) return;
-  this.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');t.setAttribute('aria-selected','false');});
-  b.classList.add('on'); b.setAttribute('aria-selected','true'); renderWork(b.dataset.tab);
-});
-renderWork('ads');
-window.addEventListener('resize',function(){if(nCols()!==curCols)renderWork(curTab);});
-
-// testimonial screenshots: balanced columns (3 / 2 / 1 by width). On phones one
-// full-width column so the chats are readable, first 6 shown, the rest behind a button.
-(function(){
-  var box=document.getElementById('shots'), cur=0;
-  function n(){var w=box.clientWidth||window.innerWidth;return w<560?1:w<860?2:3;}
-  function render(){
-    var k=n(); if(k===cur) return; cur=k;
-    // tallest first into the shortest column (keeps columns level), then each
-    // column keeps the list order
-    var cols=[],hs=[]; for(var i=0;i<k;i++){cols.push([]);hs.push(0);}
-    SHOTS.map(function(t,idx){return [t,idx];})
-      .sort(function(a,b){return k===1?a[1]-b[1]:b[0][2]/b[0][1]-a[0][2]/a[0][1];})
-      .forEach(function(p){
-        var c=0; for(var j=1;j<k;j++) if(hs[j]<hs[c]) c=j;
-        cols[c].push(p); hs[c]+=p[0][2]/p[0][1]+0.04;
-      });
-    box.innerHTML=cols.map(function(c){
-      return '<div class="col">'+c.sort(function(a,b){return a[1]-b[1];}).map(function(p){var t=p[0];
-        return '<img src="assets/testimonials/'+t[0]+'.jpg" alt="Client chat screenshot, name blurred" loading="lazy" width="'+t[1]+'" height="'+t[2]+'" style="aspect-ratio:'+t[1]+'/'+t[2]+'"'+(k===1&&p[1]>=6?' class="more"':'')+' data-zoom>';
-      }).join('')+'</div>';
-    }).join('');
-  }
-  render(); window.addEventListener('resize',render);
-  document.getElementById('shotsMore').addEventListener('click',function(){box.classList.add('all');});
-  document.getElementById('resultsMore').addEventListener('click',function(){document.getElementById('resultsGrid').classList.add('all');});
-})();
-
-// lightbox
-var lb=document.getElementById('lb'), lbIn=document.getElementById('lbIn');
-function openLB(html){lbIn.innerHTML=html;lb.classList.add('on');document.body.style.overflow='hidden';}
-function closeLB(){lb.classList.remove('on');lbIn.innerHTML='';document.body.style.overflow='';}
-lb.addEventListener('click',function(e){if(e.target===lb||e.target.tagName==='BUTTON')closeLB();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLB();});
-document.addEventListener('click',function(e){var z=e.target.closest('[data-zoom]'); if(z) openLB('<img src="'+z.getAttribute('src')+'" alt="">');});
-
-// contacts (fallback + footer)
-(function(){
-  var btns='', foot='';
-  if(CONFIG.calLink){btns+='<a class="cta" href="https://cal.com/'+esc(CONFIG.calLink)+'" target="_blank" rel="noopener">Book a free call</a>';}
-  if(CONFIG.whatsapp){btns+='<a class="cta white" href="'+esc(CONFIG.whatsapp)+'" target="_blank" rel="noopener">WhatsApp us</a>';foot+='<a href="'+esc(CONFIG.whatsapp)+'" target="_blank" rel="noopener">WhatsApp</a>';}
-  if(CONFIG.instagram){foot+='<a href="'+esc(CONFIG.instagram)+'" target="_blank" rel="noopener">Instagram</a>';}
-  document.getElementById('contactBtns').innerHTML=btns;
-  document.getElementById('footContacts').innerHTML=foot;
-  document.getElementById('yr').textContent=new Date().getFullYear();
-})();
-
-// scroll reveal
-(function(){
-  var els=document.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.1});
-  els.forEach(function(e){io.observe(e);});
-})();
-
-// hide sticky mobile CTA while the booking section is on screen
-(function(){
-  var m=document.getElementById('mcta'), b=document.getElementById('book'), h=document.querySelector('.hero a.cta');
-  if(!('IntersectionObserver' in window)) return;
-  var on={};
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){on[e.target===b?'b':'h']=e.isIntersecting;});m.classList.toggle('hide',!!(on.b||on.h));},{threshold:.05});
-  io.observe(b); if(h) io.observe(h);
-})();
-
-/* Cal.com: every "Book a free call" button (a.cta[href="#book"]) opens the Cal
-   popup, and #cal-inline shows the inline calendar. With no calLink set, buttons
-   scroll to #book, which shows the contact fallback. */
-if(CONFIG.calLink){
-  (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-  Cal("init",{origin:"https://cal.com"});
-  document.getElementById('cal-inline').innerHTML='';
-  Cal("inline",{elementOrSelector:"#cal-inline",calLink:CONFIG.calLink,layout:"month_view"});
-  Cal("ui",{theme:"light",hideEventTypeDetails:true,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#2C78B8"}}});
-  // a finished booking (inline calendar or popup) = Meta "Schedule" conversion, once per page
-  var booked=false;
-  function onBooked(){ if(booked) return; booked=true; px('track','Schedule',{content_name:'Free 15 minute call'}); }
-  Cal("on",{action:"bookingSuccessful",callback:onBooked});
-  Cal("on",{action:"bookingSuccessfulV2",callback:onBooked});
-  /* Phones: Cal auto-picks the first free date and lists every slot, which made a
-     scroll box inside the page. Show only the month grid until the visitor taps
-     a date (tapping focuses the iframe and blurs this window), then open it fully. */
-  (function(){
-    var ci=document.getElementById('cal-inline'), tip=document.getElementById('calTip');
-    var mq=window.matchMedia('(max-width:640px)'), open=false;
-    function size(){
-      if(open||!mq.matches){ci.classList.remove('clip');ci.style.height='';return;}
-      var cw=(ci.clientWidth-35)/7;
-      ci.classList.add('clip'); ci.style.height=Math.round(108+6*cw+14)+'px';
-    }
-    function reveal(){ if(open||!mq.matches) return; open=true; size(); tip.classList.add('off'); }
-    window.addEventListener('blur',function(){ setTimeout(function(){ var a=document.activeElement; if(a&&ci.contains(a)) reveal(); },0); });
-    window.addEventListener('resize',size); size();
-  })();
-  document.querySelectorAll('a.cta[href="#book"]').forEach(function(b){
-    b.setAttribute('data-cal-link',CONFIG.calLink);
-    b.setAttribute('data-cal-config','{"layout":"month_view","theme":"light"}');
-  });
-}
-</script>
+<script src="assets/site.js?v=4"></script>
 <script>
 (function(){var v=document.getElementById('vslv'),b=document.getElementById('vsls'),w=document.getElementById('vsl');if(!v)return;
 var on=false;new IntersectionObserver(function(e){if(on)return;e[0].isIntersecting?v.play().catch(function(){}):v.pause()},{threshold:.4}).observe(v);
