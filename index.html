@@ -207,7 +207,8 @@ details p{padding:0 24px 22px;font-size:15.5px}
 .pricing .head h2{color:#fff}.pricing .head p{color:#b8c6d6}
 .pricing .eyebrow{color:#b8c6d6}
 .pricing .acc{color:#7FB8EA}
-.price-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:stretch}
+.price-grid{display:grid;grid-template-columns:1fr;gap:22px;max-width:1040px;margin:0 auto}
+.plan ul{grid-template-columns:1fr 1fr;column-gap:24px}
 .plan{background:#fff;color:var(--ink);border-radius:24px;padding:32px 30px;display:flex;flex-direction:column;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
 .plan .tag{align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);background:var(--blue-50);border-radius:999px;padding:5px 12px}
 .plan .amt{display:flex;align-items:baseline;gap:8px;margin:18px 0 4px}
@@ -222,7 +223,7 @@ details p{padding:0 24px 22px;font-size:15.5px}
 .cal-card{position:relative;background:#fff;border-radius:24px;padding:8px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);display:flex;flex-direction:column}
 .cal-card .cal-h{padding:16px 18px 6px;font-weight:700;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:8px}
 .cal-card .cal-h i{width:8px;height:8px;border-radius:50%;background:#22C55E;flex:none}
-.cal-inline{width:100%;min-height:600px;flex:1;border-radius:18px;overflow:auto}
+.cal-inline{width:100%;min-height:420px;border-radius:18px;overflow:hidden}
 .price-pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 16px;margin-bottom:22px;box-shadow:0 8px 20px -14px rgba(14,27,44,.35)}
 .price-pill b{color:#fff;background:var(--blue);border-radius:999px;padding:3px 10px;font-size:13.5px}
 .cal-fallback{text-align:center;padding:80px 24px;color:var(--muted)}
@@ -260,7 +261,8 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
   .nav-links{display:none}
   .sec{padding:76px 0}
   .f1{left:12px}.f2{right:12px}.f3{left:24px}
-  .price-grid{grid-template-columns:1fr;max-width:640px;margin:0 auto}
+  .price-grid{max-width:640px}
+  .plan ul{grid-template-columns:1fr}
   .pricing,.final{padding:76px 0}
 }
 @media(max-width:760px){
@@ -284,7 +286,7 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
   .gallery{columns:2;column-gap:10px}.item{margin-bottom:10px;border-radius:12px}
   .tab{padding:0 14px}
   .hero{padding-top:52px}
-  .cal-inline{min-height:560px}
+  .cal-inline{min-height:380px;max-height:500px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 }
 </style>
 </head>
@@ -684,7 +686,7 @@ if(CONFIG.calLink){
   Cal("init",{origin:"https://cal.com"});
   document.getElementById('cal-inline').innerHTML='';
   Cal("inline",{elementOrSelector:"#cal-inline",calLink:CONFIG.calLink,layout:"month_view"});
-  Cal("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#2C78B8"}}});
+  Cal("ui",{theme:"light",hideEventTypeDetails:true,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#2C78B8"}}});
   document.querySelectorAll('a.cta[href="#book"]').forEach(function(b){
     b.setAttribute('data-cal-link',CONFIG.calLink);
     b.setAttribute('data-cal-config','{"layout":"month_view","theme":"light"}');
