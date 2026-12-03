@@ -78,6 +78,11 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-fi
 .hero{position:relative;padding:72px 0 40px;text-align:center;overflow:hidden;background:radial-gradient(1000px 420px at 50% -120px,rgba(44,120,184,.13),transparent 70%)}
 .hero h1{max-width:900px;margin:0 auto}
 .hero .lede{font-size:clamp(17px,2vw,19.5px);max-width:640px;margin:20px auto 0}
+.vsl{position:relative;max-width:860px;margin:30px auto 4px;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:#EEF3F9;border:1px solid var(--line);box-shadow:0 30px 70px -36px rgba(14,27,44,.4)}
+.vsl video{display:block;width:100%;height:100%}
+.vsl .snd{position:absolute;right:14px;top:14px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;background:#0163BA;color:#fff;font:600 14.5px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 10px 24px -10px rgba(1,99,186,.7)}
+.vsl.on .snd{display:none}
+@media(max-width:720px){.vsl{border-radius:14px;margin-top:22px}.vsl .snd{height:30px;padding:0 11px;gap:6px;font-size:12px;right:8px;top:8px}.vsl .snd svg{width:11px;height:11px}}
 .proofline{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;align-items:center;margin:22px 0 30px;font-size:14.5px;color:var(--muted)}
 .proofline b{color:var(--ink)}
 .proofline .sep{width:4px;height:4px;border-radius:50%;background:#c3ccd7}
@@ -320,8 +325,16 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#7b8796}
 <header class="hero" id="top">
   <div class="wrap">
     <a class="price-pill" href="#pricing">Posts, reels &amp; Meta ads <b>₹9,999/month</b></a><br>
-    <h1>Turn your Instagram into a <span class="acc">customer machine.</span></h1>
-    <p class="lede">We handle your content and ads. You get the customers.</p>
+    <h1>Get more customers from <span class="acc">Instagram.</span></h1>
+    <p class="lede">Your complete social media team for small businesses.</p>
+    <div class="vsl" id="vsl">
+      <video id="vslv" muted loop playsinline preload="metadata" poster="assets/vsl/framery-vsl-poster.webp" aria-label="Framery Media in 60 seconds">
+        <source src="assets/vsl/framery-vsl-720.mp4" type="video/mp4" media="(max-width: 720px)">
+        <source src="assets/vsl/framery-vsl-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+        <source src="assets/vsl/framery-vsl.mp4" type="video/mp4">
+      </video>
+      <button class="snd" id="vsls" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"/></svg>Play with sound</button>
+    </div>
     <div class="proofline"><span><b>50+</b> businesses grown</span><span class="sep"></span><span><b>4,700+</b> enquiries &amp; leads</span><span class="sep"></span><span><b>1,800+</b> online orders</span></div>
     <a class="cta" href="#book">Book a free call <span class="arr">→</span></a>
 
@@ -720,6 +733,11 @@ if(CONFIG.calLink){
     b.setAttribute('data-cal-config','{"layout":"month_view","theme":"light"}');
   });
 }
+</script>
+<script>
+(function(){var v=document.getElementById('vslv'),b=document.getElementById('vsls'),w=document.getElementById('vsl');if(!v)return;
+var on=false;new IntersectionObserver(function(e){if(on)return;e[0].isIntersecting?v.play().catch(function(){}):v.pause()},{threshold:.4}).observe(v);
+b.addEventListener('click',function(){on=true;w.classList.add('on');v.loop=false;v.muted=false;v.currentTime=0;v.controls=true;v.play()});})();
 </script>
 </body>
 </html>
