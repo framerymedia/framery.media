@@ -21,36 +21,22 @@ document.addEventListener('click',function(e){ if(e.target.closest('a.cta[href="
 
 /* Industries ticker (no client names). */
 var INDUSTRIES = [
-  {t:"Skincare brand", m:"1,014 orders"},{t:"Car-care products", m:"9.0x ROAS"},{t:"Kitchenware", m:"4.96x ROAS"},
   {t:"Wire manufacturer", m:"₹6 / enquiry"},{t:"Online music classes", m:"614 enquiries"},{t:"Travel agency", m:"591 enquiries"},
   {t:"Fashion studio", m:"401 leads"},{t:"Hotels", m:"370 enquiries"},{t:"Entertainment venue", m:"500 enquiries"},
-  {t:"Courier service", m:"₹1.32 / visit"},{t:"Ayurveda clinic"},{t:"Real estate"},{t:"Bakery"},{t:"Laundry service"},{t:"Furniture"},{t:"Fitness coaching"}
+  {t:"Courier service", m:"263 enquiries"},{t:"Heritage restaurant", m:"169 leads"},{t:"Ayurveda clinic"},{t:"Real estate"},{t:"Bakery"},{t:"Laundry service"},{t:"Furniture"},{t:"Fitness coaching"}
 ];
 
 /* Result cards. Screenshots are cropped to the numbers only (no client names). */
 var RESULTS = [
-  {img:"assets/results/skincare-orders.jpg", metric:"1,014 orders", title:"Skincare brand", text:"₹94 per order from one campaign over 3 months"},
-  {img:"assets/results/carcare-9x.jpg", metric:"9.0x ROAS", title:"Car-care products", text:"99 orders from ₹5,965 in ad spend"},
-  {img:"assets/results/carcare-7x.jpg", metric:"7.6x ROAS", title:"Car-care products", text:"123 orders at ₹60 each"},
-  {img:"assets/results/kitchenware-roas.jpg", metric:"4.96x ROAS", title:"Kitchenware brand", text:"103 orders on a ₹499 product"},
-  {img:"assets/results/haircare-roas.jpg", metric:"4.7x ROAS", title:"Haircare brand", text:"198 orders from retargeting at ₹100 each"},
   {img:"assets/results/wires-enquiries.jpg", metric:"1,000+ enquiries", title:"Wire manufacturer", text:"₹6 per WhatsApp enquiry, 5–6 new customers"},
   {img:"assets/results/music-enquiries.jpg", metric:"614 enquiries", title:"Online music classes", text:"₹8 per enquiry for a guitar course"},
   {img:"assets/results/travel-enquiries.jpg", metric:"591 enquiries", title:"Travel agency", text:"₹16 per enquiry for a holiday package"},
   {img:"assets/results/venue-enquiries.jpg", metric:"500 enquiries", title:"Entertainment venue, Kochi", text:"₹12 per WhatsApp enquiry, 88K people reached"},
   {img:"assets/results/fashion-leads.jpg", metric:"401 leads", title:"Fashion studio", text:"₹22 per lead form"},
+  {img:"assets/results/restaurant-leads.jpg", metric:"169 leads", title:"Heritage restaurant", text:"Plus 131 WhatsApp chats at ₹13.65 each"},
   {img:"assets/results/hotels-enquiries.jpg", metric:"370 enquiries", title:"Two hotels", text:"₹9–17 per enquiry, plus 250K+ people reached"},
   {img:"assets/results/courier-enquiries.jpg", metric:"263 enquiries", title:"Courier service", text:"Plus 1,193 site visits at ₹1.32 each"},
-  {img:"assets/results/restaurant-leads.jpg", metric:"169 leads", title:"Heritage restaurant", text:"Plus 131 WhatsApp chats at ₹13.65 each"},
-  {img:"assets/results/laundry-google.jpg", metric:"31.4K clicks", title:"Laundry service · Google Ads", text:"451K impressions at ₹13.23 a click"},
-  {img:"assets/results/dental-google.jpg", metric:"24 conversions", title:"Dental clinic · Google Ads", text:"1,660 clicks in two months"},
-  {img:"assets/results/music-enquiries-2.jpg", metric:"589 enquiries", title:"Online music classes", text:"A second campaign, ₹14.89 per enquiry"},
-  {img:"assets/results/carcare-6x.jpg", metric:"6.8x ROAS", title:"Car-care products", text:"39 orders in 30 days on a 6-in-1 combo"},
-  {img:"assets/results/carcare-cloth-4x.jpg", metric:"4.8x ROAS", title:"Car-care products", text:"35 orders on a microfiber drying cloth"},
-  {img:"assets/results/skincare-118.jpg", metric:"118 orders", title:"Skincare brand", text:"₹215 per order, 2.3x back on ad spend"},
-  {img:"assets/results/skincare-reach.jpg", metric:"2.3M reached", title:"Skincare brand · awareness", text:"₹3.84 per 1,000 people reached"},
-  {img:"assets/results/skincare-traffic.jpg", metric:"15.2K visits", title:"Skincare brand", text:"₹0.89 per visit to their website"},
-  {img:"assets/results/kitchenware-traffic.jpg", metric:"4,180 visits", title:"Kitchenware brand", text:"₹0.46 per visit, 108K people reached"}
+  {img:"assets/results/music-enquiries-2.jpg", metric:"589 enquiries", title:"Online music classes", text:"A second campaign, ₹14.89 per enquiry"}
 ];
 
 /* Portfolio tabs. w/h keep the layout steady while images load. */
@@ -126,9 +112,9 @@ var BLOCKS = {
   results:
 '<section class="sec alt" id="results"><div class="wrap">'+
   '<div class="head rv"><span class="eyebrow">Client results</span><h2>Real numbers. <span class="acc">Real ad accounts.</span></h2>'+
-  '<p>Straight from Meta Ads Manager. Orders, enquiries and leads, not just likes.</p></div>'+
+  '<p>Straight from Meta Ads Manager. Real enquiries and leads, not just likes.</p></div>'+
   '<div class="stats rv"><div class="stat"><b>50<em>+</em></b><span>Businesses grown</span></div><div class="stat"><b>4,700<em>+</em></b><span>Enquiries &amp; leads</span></div>'+
-  '<div class="stat"><b>1,800<em>+</em></b><span>Online orders</span></div><div class="stat"><b>9<em>x</em></b><span>Best return on ad spend</span></div></div>'+
+  '<div class="stat"><b>₹6</b><span>Lowest cost per enquiry</span></div><div class="stat"><b>1,000<em>+</em></b><span>Enquiries from one campaign</span></div></div>'+
   '<div class="results teaser" data-results="6"></div>'+
   '<a class="seeall" href="results.html">See full results <span class="arr">→</span></a>'+
 '</div></section>',
