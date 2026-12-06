@@ -90,7 +90,7 @@ var BLOCKS = {
     '<p class="sub">Ad spend is paid straight to Meta from your own card.</p>'+
     '<ul><li>Feed posts &amp; carousels, designed for your brand</li><li>Reels, scripted and edited for you</li>'+
     '<li>Stories, captions &amp; hashtags</li><li>Monthly content calendar, published for you</li>'+
-    '<li>Meta ad campaign with fresh creatives</li><li>Ads checked every day</li><li>Month to month, cancel any time</li></ul>'+
+    '<li>Meta ad campaign with fresh creatives</li><li>Funnel page built for your ads</li><li>Month to month, cancel any time</li></ul>'+
     BOOK+
   '</div></div>'+
 '</div></section>',
@@ -124,7 +124,7 @@ var BLOCKS = {
   '<div class="head rv"><h2>Frequently asked questions</h2></div>'+
   '<div class="faq">'+
   '<details open><summary>What happens on the free call?</summary><p>In 15 minutes we look at your Instagram, your goals and your competitors, then tell you what we\'d do for you. No pressure, and you keep the ideas either way.</p></details>'+
-  '<details><summary>How much does it cost?</summary><p>₹9,999 a month for everything: posts, reels, stories, captions, your content calendar and your Meta ad campaign, managed every day. Your ad spend goes straight to Meta on top of that, at whatever budget suits you.</p></details>'+
+  '<details><summary>How much does it cost?</summary><p>₹9,999 a month for everything: posts, reels, stories, captions, your content calendar, your Meta ad campaign and a funnel page for your ads. Your ad spend goes straight to Meta on top of that, at whatever budget suits you.</p></details>'+
   '<details><summary>Do I pay for ads separately?</summary><p>Yes. Ad spend is paid straight to Meta from your own card, so you always see exactly what\'s spent. Our fee covers the planning, creatives and daily management.</p></details>'+
   '<details><summary>Do I need to be on camera or do shoots?</summary><p>No. We can work with your existing photos and videos, make motion-graphic and AI video, and tell you exactly what to film if you want more.</p></details>'+
   '<details><summary>How soon will I see results?</summary><p>Your first posts usually go live within a week of onboarding. Ads can start bringing enquiries in the first few weeks; organic growth builds month on month.</p></details>'+
