@@ -2,14 +2,17 @@
    SITE CONFIG — the only place most edits are needed.
    ===================================================================== */
 var CONFIG = {
-  calLink:   "framery/discovery-call",
+  calLink:   "framery/discovery-call",   // Cal.com fallback, used while bookingApi is empty
+  bookingApi:   "",                // our booking calendar: the booking proxy URL (see README). Empty = Cal.com.
+  bookingEvent: "discovery-call",  // event slug in the booking service
+  bookingSite:  "",                // booking service address, for the "Change or cancel" link. Empty = bookingApi.
   instagram: "",   // TODO e.g. "https://instagram.com/framerymedia"
   whatsapp:  "",   // TODO e.g. "https://wa.me/91XXXXXXXXXX"
   metaPixelId: "2863099624083535"  // Meta pixel ID from Events Manager (digits only). Empty = no pixel.
 };
 
 /* Meta pixel: PageView on load, OpenBooking when a "Book a free call" button is
-   tapped, Schedule when a Cal.com booking completes (see the Cal block below). */
+   tapped, Schedule when a booking completes (see the booking blocks below). */
 if(CONFIG.metaPixelId){
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq.disablePushState=true; // in-page #links are not new page views
@@ -263,10 +266,31 @@ document.addEventListener('click',function(e){var z=e.target.closest('[data-zoom
   els.forEach(function(e){io.observe(e);});
 })();
 
-/* Cal.com: every "Book a free call" button (a.cta[href="#book"]) opens the Cal
-   booking popup. No calendar sits on the page. With no calLink set, buttons
-   scroll to the plan card (#book). */
-if(CONFIG.calLink){
+/* Booking calendar: with bookingApi set, every "Book a free call" button
+   (a.cta[href="#book"]) opens our own month-view calendar (assets/booking.js),
+   backed by the booking service. A finished booking = Meta "Schedule", once per page. */
+if(CONFIG.bookingApi){
+  (function(){
+    var booked=false, ready=false, want=false;
+    function onBooked(){ if(booked) return; booked=true; px('track','Schedule',{content_name:'Free 15 minute call'}); }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='assets/booking.css?v=1'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='assets/booking.js?v=1'; s.async=true;
+    s.onload=function(){
+      window.FBBooking.init({api:CONFIG.bookingApi,event:CONFIG.bookingEvent,site:CONFIG.bookingSite||CONFIG.bookingApi,onBooked:onBooked});
+      ready=true; if(want) window.FBBooking.open();
+    };
+    document.head.appendChild(s);
+    document.addEventListener('click',function(e){
+      if(!e.target.closest('a.cta[href="#book"]')) return;
+      e.preventDefault();
+      if(ready) window.FBBooking.open(); else want=true;
+    });
+  })();
+}
+/* Cal.com (fallback while bookingApi is empty): every "Book a free call" button
+   opens the Cal booking popup. No calendar sits on the page. With no calLink
+   set either, buttons scroll to the plan card (#book). */
+else if(CONFIG.calLink){
   (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
   Cal("init",{origin:"https://cal.com"});
   Cal("ui",{theme:"light",hideEventTypeDetails:true,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#2C78B8"}}});

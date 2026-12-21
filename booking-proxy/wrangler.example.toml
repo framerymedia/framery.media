@@ -1,0 +1,10 @@
+# Copy to wrangler.toml, fill in the two values, then: npx wrangler deploy
+name = "framery-booking-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# The Redwand booking service address (apps/booking), no trailing slash.
+BOOKING_ORIGIN = "https://booking.example.com"
+# Sites allowed to call the proxy, comma-separated, exact origins (scheme + host, no path).
+ALLOW = "https://framerymedia.github.io"
