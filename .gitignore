@@ -1,1 +1,3 @@
 .claude/
+booking-proxy/wrangler.toml
+booking-proxy/.wrangler/
